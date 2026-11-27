@@ -4,10 +4,10 @@
 use std::hint::black_box;
 use std::time::Instant;
 
-use svm_smo::dataset::Dataset;
-use svm_smo::kernel::Kernel;
-use svm_smo::multiclass::MulticlassSvm;
-use svm_smo::smo::{Svm, SvmConfig};
+use margin_abyss::dataset::Dataset;
+use margin_abyss::kernel::Kernel;
+use margin_abyss::multiclass::MulticlassSvm;
+use margin_abyss::smo::{Svm, SvmConfig};
 
 fn measure<F>(name: &str, samples: usize, repetitions: usize, mut operation: F)
 where

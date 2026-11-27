@@ -11,7 +11,7 @@ use crate::multiclass::{MulticlassSvm, PairClassifier};
 use crate::smo::Svm;
 use crate::{Error, Result};
 
-const HEADER: &str = "svm-smo model v1";
+const HEADER: &str = "margin-abyss model v1";
 
 pub fn save_model(path: &Path, model: &MulticlassSvm) -> Result<()> {
     if model.classifiers.is_empty() {
@@ -271,7 +271,7 @@ mod tests {
             .duration_since(UNIX_EPOCH)
             .map(|duration| duration.as_nanos())
             .unwrap_or(0);
-        std::env::temp_dir().join(format!("svm-smo-{nanos}.model"))
+        std::env::temp_dir().join(format!("margin-abyss-{nanos}.model"))
     }
 
     #[test]

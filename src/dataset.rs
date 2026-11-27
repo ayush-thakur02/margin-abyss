@@ -231,7 +231,7 @@ mod tests {
             .duration_since(UNIX_EPOCH)
             .map(|duration| duration.as_nanos())
             .unwrap_or(0);
-        std::env::temp_dir().join(format!("svm-smo-{nanos}.{extension}"))
+        std::env::temp_dir().join(format!("margin-abyss-{nanos}.{extension}"))
     }
 
     #[test]

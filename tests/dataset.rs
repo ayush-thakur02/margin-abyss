@@ -3,14 +3,14 @@
 
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use svm_smo::dataset::Dataset;
+use margin_abyss::dataset::Dataset;
 
 fn path(extension: &str) -> std::path::PathBuf {
     let nanos = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map(|duration| duration.as_nanos())
         .unwrap_or(0);
-    std::env::temp_dir().join(format!("svm-smo-{nanos}.{extension}"))
+    std::env::temp_dir().join(format!("margin-abyss-{nanos}.{extension}"))
 }
 
 #[test]

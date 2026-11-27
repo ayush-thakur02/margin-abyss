@@ -4,12 +4,12 @@
 use std::collections::HashMap;
 use std::path::Path;
 
-use svm_smo::dataset::Dataset;
-use svm_smo::kernel::Kernel;
-use svm_smo::model::{load_model, save_model};
-use svm_smo::multiclass::MulticlassSvm;
-use svm_smo::smo::SvmConfig;
-use svm_smo::Result;
+use margin_abyss::dataset::Dataset;
+use margin_abyss::kernel::Kernel;
+use margin_abyss::model::{load_model, save_model};
+use margin_abyss::multiclass::MulticlassSvm;
+use margin_abyss::smo::SvmConfig;
+use margin_abyss::Result;
 
 #[derive(Clone, Debug)]
 struct Options {
@@ -70,7 +70,7 @@ fn run() -> Result<()> {
             print_usage();
             Ok(())
         }
-        other => Err(svm_smo::Error::input(format!(
+        other => Err(margin_abyss::Error::input(format!(
             "unknown command {other:?}; run with --help"
         ))),
     }
@@ -165,7 +165,7 @@ fn build_kernel(options: &Options) -> Result<Kernel> {
             Kernel::polynomial(options.degree, options.coef0, options.gamma)
         }
         "sigmoid" => Kernel::sigmoid(options.gamma, options.coef0),
-        other => Err(svm_smo::Error::input(format!(
+        other => Err(margin_abyss::Error::input(format!(
             "unknown kernel {other:?}"
         ))),
     }
@@ -173,12 +173,12 @@ fn build_kernel(options: &Options) -> Result<Kernel> {
 
 fn load_dataset(options: &Options) -> Result<Dataset> {
     match (&options.csv, &options.libsvm) {
-        (Some(_), Some(_)) => Err(svm_smo::Error::input(
+        (Some(_), Some(_)) => Err(margin_abyss::Error::input(
             "provide exactly one of --csv and --libsvm",
         )),
         (Some(path), None) => Dataset::from_csv(Path::new(path.as_str())),
         (None, Some(path)) => Dataset::from_libsvm(Path::new(path.as_str())),
-        (None, None) => Err(svm_smo::Error::input(
+        (None, None) => Err(margin_abyss::Error::input(
             "provide --csv PATH or --libsvm PATH",
         )),
     }
@@ -188,7 +188,7 @@ fn load_required_model(options: &Options) -> Result<MulticlassSvm> {
     let path = options
         .model
         .as_ref()
-        .ok_or_else(|| svm_smo::Error::input("--model PATH is required"))?;
+        .ok_or_else(|| margin_abyss::Error::input("--model PATH is required"))?;
     load_model(Path::new(path.as_str()))
 }
 
@@ -215,7 +215,7 @@ fn parse_options(args: &[String], options: &mut Options) -> Result<()> {
             "--iterations" => options.iterations = parse_usize(value, name)?,
             "--cache" => options.cache = parse_usize(value, name)?,
             other => {
-                return Err(svm_smo::Error::input(format!(
+                return Err(margin_abyss::Error::input(format!(
                     "unknown option {other:?}"
                 )))
             }
@@ -228,22 +228,22 @@ fn parse_options(args: &[String], options: &mut Options) -> Result<()> {
 fn parse_usize(value: &str, name: &str) -> Result<usize> {
     value
         .parse()
-        .map_err(|_| svm_smo::Error::input(format!("{name} must be an integer")))
+        .map_err(|_| margin_abyss::Error::input(format!("{name} must be an integer")))
 }
 
 fn parse_f64(value: &str, name: &str) -> Result<f64> {
     value
         .parse()
-        .map_err(|_| svm_smo::Error::input(format!("{name} must be numeric")))
+        .map_err(|_| margin_abyss::Error::input(format!("{name} must be numeric")))
 }
 
 fn print_usage() {
     println!(
         "\
-svm-smo — kernel SVM via sequential minimal optimization
+margin-abyss — kernel SVM via sequential minimal optimization
 
 USAGE:
-  svm-smo <command> [options]
+  margin-abyss <command> [options]
 
 COMMANDS:
   train     Train a one-vs-one multiclass SVM
@@ -271,8 +271,8 @@ MODEL OPTIONS:
   --model PATH      Model for eval, predict, or inspect
 
 EXAMPLES:
-  svm-smo train --csv data.csv --kernel rbf --gamma 0.5 --c 2 --out svm.model
-  svm-smo eval --csv test.csv --model svm.model
-  svm-smo predict --csv test.csv --model svm.model"
+  margin-abyss train --csv data.csv --kernel rbf --gamma 0.5 --c 2 --out svm.model
+  margin-abyss eval --csv test.csv --model svm.model
+  margin-abyss predict --csv test.csv --model svm.model"
     );
 }

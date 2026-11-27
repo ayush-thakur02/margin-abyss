@@ -1,4 +1,4 @@
-# svm-smo design notes
+# margin-abyss design notes
 
 ## 1. Dual problem
 

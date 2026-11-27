@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 //! SMO training and KKT tests.
 
-use svm_smo::kernel::Kernel;
-use svm_smo::smo::{Svm, SvmConfig};
+use margin_abyss::kernel::Kernel;
+use margin_abyss::smo::{Svm, SvmConfig};
 
 #[test]
 fn linear_separates_two_points() {

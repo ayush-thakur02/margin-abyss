@@ -1,5 +1,5 @@
 [package]
-name = "svm-smo"
+name = "margin-abyss"
 version = "0.1.0"
 edition = "2021"
 description = "Kernel SVM trained with sequential minimal optimization, from scratch in Rust"
@@ -9,11 +9,11 @@ keywords = ["svm", "smo", "machine-learning", "kernel"]
 categories = ["science", "algorithms"]
 
 [lib]
-name = "svm_smo"
+name = "margin_abyss"
 path = "src/lib.rs"
 
 [[bin]]
-name = "svm-smo"
+name = "margin-abyss"
 path = "src/main.rs"
 
 [[bin]]

@@ -1,4 +1,4 @@
-# svm-smo
+# margin-abyss
 
 A kernel support vector machine trained with sequential minimal optimization, implemented
 from scratch in Rust. The crate provides linear, polynomial, RBF, and sigmoid kernels, a
@@ -108,7 +108,7 @@ pair=(0, 1) bias=0.012345 support=8
 The model is a versioned text file:
 
 ```text
-svm-smo model v1
+margin-abyss model v1
 classes 3
 c 2.00000000000000000e0
 kernel rbf 3.00000000000000011e-1

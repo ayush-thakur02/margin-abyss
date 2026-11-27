@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 //! One-vs-one multiclass tests.
 
-use svm_smo::dataset::Dataset;
-use svm_smo::kernel::Kernel;
-use svm_smo::multiclass::MulticlassSvm;
-use svm_smo::smo::SvmConfig;
+use margin_abyss::dataset::Dataset;
+use margin_abyss::kernel::Kernel;
+use margin_abyss::multiclass::MulticlassSvm;
+use margin_abyss::smo::SvmConfig;
 
 fn blobs() -> Dataset {
     let centers = [[-5.0, -4.0], [5.0, -4.0], [0.0, 5.0]];

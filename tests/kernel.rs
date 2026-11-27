@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 //! Kernel behavior tests.
 
-use svm_smo::kernel::Kernel;
+use margin_abyss::kernel::Kernel;
 
 #[test]
 fn linear_kernel_is_dot_product() {

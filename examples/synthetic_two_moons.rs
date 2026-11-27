@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: MIT
 //! Train a small RBF SVM and inspect its decision function.
 
-use svm_smo::dataset::Dataset;
-use svm_smo::kernel::Kernel;
-use svm_smo::multiclass::MulticlassSvm;
-use svm_smo::smo::SvmConfig;
+use margin_abyss::dataset::Dataset;
+use margin_abyss::kernel::Kernel;
+use margin_abyss::multiclass::MulticlassSvm;
+use margin_abyss::smo::SvmConfig;
 
-fn main() -> svm_smo::Result<()> {
+fn main() -> margin_abyss::Result<()> {
     let dataset = Dataset::new(
         vec![
             vec![-1.0, -1.0],
