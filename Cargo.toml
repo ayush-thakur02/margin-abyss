@@ -1,0 +1,25 @@
+[package]
+name = "svm-smo"
+version = "0.1.0"
+edition = "2021"
+description = "Kernel SVM trained with sequential minimal optimization, from scratch in Rust"
+license = "MIT"
+readme = "README.md"
+keywords = ["svm", "smo", "machine-learning", "kernel"]
+categories = ["science", "algorithms"]
+
+[lib]
+name = "svm_smo"
+path = "src/lib.rs"
+
+[[bin]]
+name = "svm-smo"
+path = "src/main.rs"
+
+[[bin]]
+name = "bench"
+path = "benches/bench.rs"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
